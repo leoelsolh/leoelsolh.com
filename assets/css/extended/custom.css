@@ -147,7 +147,7 @@ body {
 
 .home-intro {
     position: relative;
-    margin: 72px 0 28px;
+    margin: 112px 0 28px;
     padding-bottom: 64px;
 }
 
@@ -162,7 +162,7 @@ body {
 }
 
 .home-intro h1 {
-    font-size: 38px;
+    font-size: 42px;
     line-height: 1.15;
     color: var(--primary);
     margin-bottom: 12px;
@@ -334,8 +334,8 @@ blockquote {
 }
 
 @media (max-width: 600px) {
-    .home-intro { margin: 48px 0 22px; padding-bottom: 46px; }
-    .home-intro h1 { font-size: 32px; }
+    .home-intro { margin: 76px 0 22px; padding-bottom: 46px; }
+    .home-intro h1 { font-size: 35px; }
     .home-intro p { font-size: 18px; }
     .post-entry .entry-header h2 { font-size: 23px; }
     .post-title { font-size: 32px; }
