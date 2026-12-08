@@ -48,7 +48,8 @@ body {
     mask-image: linear-gradient(to bottom, #000 35%, transparent);
 }
 
-.rays::before {
+.rays::before,
+.rays-bars {
     content: "";
     position: absolute;
     top: -80px;
@@ -58,9 +59,8 @@ body {
     background:
         radial-gradient(38% 60% at 88% 6%, #f472b6 25%, transparent 60%),
         radial-gradient(34% 55% at 60% 0%, #818cf8 25%, transparent 60%),
-        radial-gradient(26% 46% at 100% 40%, #fde68a 25%, transparent 60%),
-        radial-gradient(32% 48% at 10% 0%, #67e8f9 25%, transparent 60%),
-        linear-gradient(30deg, transparent 22%, #67e8f9 25% 32%, #818cf8 35% 42%, #f472b6 45% 52%, #fde68a 55% 62%, #67e8f9 65% 74%, #818cf8 77% 84%, transparent 88%);
+        radial-gradient(26% 34% at 100% 14%, #fde68a 25%, transparent 60%),
+        radial-gradient(32% 48% at 10% 0%, #67e8f9 25%, transparent 60%);
     filter: blur(0px) saturate(1.6) hue-rotate(var(--rays-hue, 0deg));
     opacity: var(--rays-opacity);
     animation: rays-hue 12s ease-out infinite;
@@ -72,11 +72,65 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .rays::before { animation: none; }
+    .rays::before,
+    .rays-bars { animation: none; }
 }
 
-:root[data-theme="dark"] .rays::before {
+:root[data-theme="dark"] .rays::before,
+:root[data-theme="dark"] .rays-bars {
     mix-blend-mode: screen;
+}
+
+/* Each diagonal band is its own layer with its own fade-out point, so the
+   bands end at slightly different depths, like light through a window. */
+
+.rays-bars {
+    background: none;
+}
+
+.rays-bars span {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(30deg,
+        transparent calc(var(--a) - 3%),
+        var(--c) var(--a) var(--b),
+        transparent calc(var(--b) + 3%));
+    /* The fade is drawn 10% taller than the bar and slid up and down, which
+       moves where the bar ends. mask-position always tweens smoothly. */
+    -webkit-mask-image: linear-gradient(to bottom, #000 calc(var(--end) - 18%), transparent var(--end));
+    mask-image: linear-gradient(to bottom, #000 calc(var(--end) - 18%), transparent var(--end));
+    -webkit-mask-size: 100% 110%;
+    mask-size: 100% 110%;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    animation:
+        ray-sway var(--dur) ease-in-out var(--delay) infinite,
+        ray-drift var(--drift-dur) ease-in-out var(--drift-delay) infinite;
+}
+
+.rays-bars span:nth-child(1) { --c: #f472b6; --a: 0%;  --b: 12%; --end: 52%; --dur: 18s; --delay: -4s; --drift-dur: 13s; --drift-delay: -3.1s; --drift: 9px; }
+.rays-bars span:nth-child(2) { --c: #fde68a; --a: 15%; --b: 22%; --end: 47%; --dur: 25s; --delay: -13s; --drift-dur: 17s; --drift-delay: -11.4s; --drift: -7px; }
+.rays-bars span:nth-child(3) { --c: #67e8f9; --a: 25%; --b: 32%; --end: 58%; --dur: 21s; --delay: -8s; --drift-dur: 11.5s; --drift-delay: -6.2s; --drift: 8px; }
+.rays-bars span:nth-child(4) { --c: #818cf8; --a: 35%; --b: 42%; --end: 50%; --dur: 16s; --delay: -11s; --drift-dur: 15s; --drift-delay: -1.7s; --drift: -10px; }
+.rays-bars span:nth-child(5) { --c: #f472b6; --a: 45%; --b: 52%; --end: 61%; --dur: 27s; --delay: -2s; --drift-dur: 12.5s; --drift-delay: -8.9s; --drift: 7px; }
+.rays-bars span:nth-child(6) { --c: #fde68a; --a: 55%; --b: 62%; --end: 49%; --dur: 19s; --delay: -17s; --drift-dur: 16s; --drift-delay: -4.6s; --drift: -8px; }
+.rays-bars span:nth-child(7) { --c: #67e8f9; --a: 65%; --b: 74%; --end: 55%; --dur: 23s; --delay: -6s; --drift-dur: 14s; --drift-delay: -12.3s; --drift: 10px; }
+.rays-bars span:nth-child(8) { --c: #818cf8; --a: 77%; --b: 84%; --end: 51%; --dur: 17s; --delay: -10s; --drift-dur: 18s; --drift-delay: -7.8s; --drift: -7px; }
+
+/* Down and back up in one cycle, eased at both turns, so it loops seamlessly */
+@keyframes ray-sway {
+    0%, 100% { -webkit-mask-position: 0 0%;   mask-position: 0 0%; }
+    50%      { -webkit-mask-position: 0 100%; mask-position: 0 100%; }
+}
+
+/* Each bar drifts sideways a few px on its own clock, so they don't move as one */
+@keyframes ray-drift {
+    0%, 100% { translate: 0 0; }
+    50%      { translate: var(--drift) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rays-bars span { animation: none; }
 }
 
 .rays-cover {
@@ -345,4 +399,19 @@ blockquote {
     .post-content h1 { font-size: 28px; }
     .post-content h2 { font-size: 24px; }
     .post-content h3 { font-size: 20px; }
+}
+
+/* Code blocks: one consistent rounded shape. The wrapper, the chroma <pre>
+   (which carries an inline background) and the inner <code> all share the
+   same radius, and the wrapper clips so no layer pokes out at the corners. */
+
+.md-content .highlight,
+.md-content .highlight pre,
+.md-content pre,
+.md-content pre code {
+    border-radius: 10px;
+}
+
+.md-content .highlight {
+    overflow: hidden;
 }

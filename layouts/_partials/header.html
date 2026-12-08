@@ -1,6 +1,7 @@
 {{- $hue := 0 }}
 {{- if .IsPage }}{{ $hue = mod (hash.FNV32a .Title) 360 }}{{ end }}
 <div class="rays" style="--rays-hue: {{ $hue }}deg" aria-hidden="true">
+    <div class="rays-bars"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
     {{- if and .IsPage .Params.cover.image }}
     <div class="rays-cover" style="background-image: url('{{ .Params.cover.image | absURL }}')"></div>
     {{- end }}
