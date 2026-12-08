@@ -15,6 +15,19 @@ Over the past week or so, I've been sent the same thing by two different people.
 
 Both occurrences shared altered images, showing the same MrBeast screenshot but with a new domain along with a new promo code. 
 
+<div style="display:flex; gap:1rem; flex-wrap:wrap; align-items:flex-end;">
+  <figure style="flex:1; min-width:280px; margin:0;">
+    <img src="/images/weogax/lure1.jpg" alt="Fake MrBeast giveaway, promo BEAST" style="width:100%; height:auto;">
+    <figcaption><em>The lure, promo code BEAST</em></figcaption>
+  </figure>
+  <figure style="flex:1; min-width:280px; margin:0;">
+    <img src="/images/weogax/lure2.jpg" alt="Second lure, different domain" style="width:100%; height:auto;">
+    <figcaption><em>Same image, swapped domain and code</em></figcaption>
+  </figure>
+</div>
+
+
+
 # **Who's behind it?**
 The domain was registered 06/12/2026 and was about a day old as I'm writing this. The site also sits behind Cloudflare, and the origin server runs nginx, rejecting any curl attempt to their endpoints. As I started on some active recon, creating a fake account to see how the behaviour would change. And change it did... 
 

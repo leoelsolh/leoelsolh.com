@@ -23,8 +23,12 @@ theme = 'PaperMod'
   theme_color = "#0D1B2A"
   msapplication_TileColor = "#0D1B2A"
 
+[markup.goldmark.renderer]
+  unsafe = true
+
 [[menu.main]]
   identifier = "mail"
   name = "Mail Me"
   url = "mailto:leoelsolh@gmail.com"
   weight = 1
+
