@@ -101,7 +101,7 @@ Coinflip, dice, mines, crash and plinko are all scored server-side (`/games/*/be
 
 ```
 Domains
-    weogax[.]com            active (as of 08/12/2026 UTC+1 17:30)
+    weogax[.]com            active (as of 09/12/2026 UTC+1 20:00)
     vuawax[.]com            dead 
 
 Infrastructure
